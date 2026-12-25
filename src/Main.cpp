@@ -15,7 +15,9 @@
 #endif
 #include <juce_gui_basics/juce_gui_basics.h>
 #if JUCE_MAC || JUCE_ANDROID
- #include <CoreFoundation/CoreFoundation.h> // (rollup 0.1.32 step 6: the message pump of Stab190rpCheck.inc on macOS)
+ #if JUCE_MAC
+#include <CoreFoundation/CoreFoundation.h>
+#endif // (rollup 0.1.32 step 6: the message pump of Stab190rpCheck.inc on macOS)
  #include <signal.h>   // (round 190ur: src/Round190urCheck.inc, the helper processes it starts)
  #include <sys/wait.h>
  #include <unistd.h>
