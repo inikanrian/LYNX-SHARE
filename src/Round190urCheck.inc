@@ -58,13 +58,13 @@
                 const auto got = helperdock::forArgs (c.args, sandbox);
                 check (juce::String ("#385 ") + c.what + ": " + helperdock::name (c.expected), got == c.expected, helperdock::name (got));
             }
-           #if ! JUCE_MAC && ! JUCE_ANDROID
+           #if ! JUCE_MAC
             check ("#385 nothing changes outside macOS", juce::String (platform::applyHelperDockPolicy ("--browser-indexer 1 x")) == "regular"
                                                              && platform::activationPolicyOf (1) == -1);
            #endif
         }
 
-       #if JUCE_MAC || JUCE_ANDROID
+       #if JUCE_MAC
         // ---- #385 2. macOS: the helpers as the app starts them, asked by process id ----------------------------------
         {
             const auto policyName = [] (int p) {
