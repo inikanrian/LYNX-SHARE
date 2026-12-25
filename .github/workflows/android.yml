@@ -17,6 +17,8 @@ jobs:
         run: S=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -1); yes | $S --licenses; $S "ndk;26.2.11394342" "cmake;3.22.1"
       - name: Host deps for juceaide
         run: sudo apt-get update && sudo apt-get install -y libfreetype-dev libfontconfig1-dev libx11-dev libxext-dev libxrender-dev libxcursor-dev libxinerama-dev libxrandr-dev libxcomposite-dev libasound2-dev libcurl4-openssl-dev
+      - name: Swap
+        run: sudo fallocate -l 8G /swapfile; sudo chmod 600 /swapfile; sudo mkswap /swapfile; sudo swapon /swapfile; free -h
       - name: Build APK
         working-directory: android
         run: CMAKE_BUILD_PARALLEL_LEVEL=2 ./gradlew assembleDebug_Debug --max-workers=2 --stacktrace

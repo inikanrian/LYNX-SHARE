@@ -56,8 +56,8 @@ android {
             }
             externalNativeBuild {
                 cmake {
-                    cFlags    "-O0"
-                    cppFlags  "-O0"
+                    cFlags    "-O0", "-g0"
+                    cppFlags  "-O0", "-g0"
                     arguments "-DJUCE_BUILD_CONFIGURATION=DEBUG"
                 }
             }
