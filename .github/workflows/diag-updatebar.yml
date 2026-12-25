@@ -1,0 +1,15 @@
+name: Diag update bar (temporary)
+on: { push: { branches: ['diag/updatebar**'] } }
+permissions: { contents: read }
+jobs:
+  bar:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: scripts\probe-updatebar.ps1
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: updatebar, retention-days: 7, path: out }
