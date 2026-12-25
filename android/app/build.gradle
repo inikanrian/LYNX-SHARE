@@ -24,7 +24,7 @@ android {
 
     defaultConfig {
         applicationId "com.ka1s.lynx"
-        minSdkVersion    23
+        minSdkVersion    24
         targetSdkVersion 34
         externalNativeBuild {
             cmake {
