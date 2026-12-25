@@ -573,6 +573,10 @@ target_link_libraries(lynx_core PUBLIC opus_codec)
 
 # Developer-only executables. Both default ON (CI and the release builds use them); a package build from source can
 # switch them off to skip their links: -DLYNX_BUILD_TESTS=OFF -DLYNX_BUILD_TOOLS=OFF (issue #368). The app is unaffected.
+if(ANDROID)
+  set(LYNX_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+  set(LYNX_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+endif()
 option(LYNX_BUILD_TESTS "Build the test executables (lynx_tests, lynx_remote_*_tests, lynx_crossclipboard_tests) and register them with ctest" ON)
 option(LYNX_BUILD_TOOLS "Build the developer tools (flpdump, renderwav, modrender, perfbench, nativebench, recbench, physmodrender and the audit tools genrender, fxrender, stretchrender, meterconformance, notetoolsrun, flpgen)" ON)
 
