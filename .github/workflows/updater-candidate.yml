@@ -1,0 +1,50 @@
+# Round 191o: the released programs update themselves to a candidate setup BEFORE it is public (scripts/release/updater-candidate-check.ps1).
+# A push to audit-ci/candidate** runs it, with what .github/updater-candidate.json names:
+#   run, artifact   the run and its artifact holding the setup (release.yml's LYNX-<label>-all); or "exe_artifact": a run's bare
+#                   LYNX.exe (windows-selftest.yml's LYNX-selftest-bin), packed here into a setup of "tag"'s version
+#   tag             the candidate's tag
+#   signed          true: .github/updater-candidate/SHA256SUMS.txt and .minisig (the draft's) are committed beside it
+# Read-only: contents and actions read, no secrets.
+name: Updater (released programs to a candidate)
+on:
+  push:
+    branches: ['audit-ci/candidate**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  update:
+    name: ${{ matrix.from }} -> candidate (${{ matrix.expect }})
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { from: v0.1.34-beta, expect: updated }
+          - { from: v0.1.35-beta, expect: signed }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Update
+        shell: powershell
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          $c = Get-Content .github\updater-candidate.json -Raw | ConvertFrom-Json; $v = ($c.tag -replace '^v', '') -replace '-.*$', ''
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { "resolution: $_" }
+          if ($c.exe_artifact) {
+            gh run download $c.run -R $env:GITHUB_REPOSITORY -n $c.exe_artifact -D bin
+            $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"; if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+            New-Item -ItemType Directory pkg, cand | Out-Null; Copy-Item bin\LYNX.exe, bin\*.dll, LICENSE, THIRD_PARTY.md, PRIVACY.md pkg\
+            $vi = if (($v -split '\.').Count -ge 4) { $v } else { "$v.0" }
+            & $nsis -V2 -INPUTCHARSET UTF8 "-DVERSION=$v" "-DVIVERSION=$vi" "-DSTAGE=$PWD\pkg" "-DOUTFILE=$PWD\cand\LYNX-$($c.tag -replace '^v', '')-setup-x64.exe" "-DICON=$PWD\resources\LYNX.ico" resources\installer\LYNX.nsi
+            if ($LASTEXITCODE -ne 0) { throw "makensis failed ($LASTEXITCODE)" }
+          } else { gh run download $c.run -R $env:GITHUB_REPOSITORY -n $c.artifact -D cand }
+          $setup = (Get-ChildItem cand -Recurse -Filter 'LYNX-*-setup-x64.exe' | Select-Object -First 1).FullName
+          $a = @{ FromTag = '${{ matrix.from }}'; Setup = $setup; Tag = $c.tag; Out = 'out'; Expect = '${{ matrix.expect }}' }
+          if ($c.signed) { $a.Sums = '.github\updater-candidate\SHA256SUMS.txt'; $a.Sig = '.github\updater-candidate\SHA256SUMS.txt.minisig' }
+          if ($a.Expect -eq 'signed') { $a.Expect = if ($c.tag -eq $a.FromTag) { 'notoffered' } elseif ($c.signed) { 'updated' } else { 'refused' } }
+          & scripts\release\updater-candidate-check.ps1 @a
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: 'updater-${{ matrix.from }}', retention-days: 30, path: out }
