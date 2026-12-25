@@ -14,7 +14,7 @@
  #endif
 #endif
 #include <juce_gui_basics/juce_gui_basics.h>
-#if JUCE_MAC || JUCE_ANDROID
+#if JUCE_MAC
  #include <CoreFoundation/CoreFoundation.h> // (rollup 0.1.32 step 6: the message pump of Stab190rpCheck.inc on macOS)
  #include <signal.h>   // (round 190ur: src/Round190urCheck.inc, the helper processes it starts)
  #include <sys/wait.h>
@@ -1215,7 +1215,7 @@ public:
         // running): a start whose first argument is a file hands it to the LYNX SHARE window already running and quits,
         // before anything of its own starts (ui/LynxWindows.h handOff; Settings › General › Start-up turns it off; File ›
         // Open in new window passes --new-window). macOS hands files to the running app itself (anotherInstanceStarted).
-       #if ! JUCE_MAC && ! JUCE_ANDROID
+       #if ! JUCE_MAC
         if (const auto args = juce::StringArray::fromTokens (commandLine, true); ! args.contains ("--new-window"))
         {
             if (! startupBlock ([&] (bool& wentOn) {
@@ -12369,7 +12369,7 @@ private:
         juce::StringArray livePlugins;
        #if JUCE_WINDOWS
         livePlugins.add ("C:\\Program Files\\Common Files\\VST3\\Surge Synth Team\\Surge XT.vst3");
-       #elif JUCE_MAC || JUCE_ANDROID
+       #elif JUCE_MAC
         livePlugins.add ("/Library/Audio/Plug-Ins/VST3/Surge XT.vst3");
        #else
         livePlugins.add (juce::File::getSpecialLocation (juce::File::userHomeDirectory).getChildFile (".vst3/Surge XT.vst3").getFullPathName());
