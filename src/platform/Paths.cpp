@@ -100,6 +100,8 @@ juce::File settingsFolder()
     auto folder = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory).getChildFile ("LYNX");
    #elif JUCE_MAC
     auto folder = home().getChildFile ("Library/Application Support/LYNX");
+   #elif JUCE_ANDROID
+    auto folder = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory).getChildFile ("LYNX");
    #else
     auto folder = xdgFolder ("XDG_CONFIG_HOME", ".config").getChildFile ("LYNX");
    #endif
@@ -120,6 +122,8 @@ juce::File cacheFolder (const juce::String& name)
     return settingsFolder().getChildFile (name);
    #elif JUCE_MAC
     return home().getChildFile ("Library/Caches/LYNX").getChildFile (name);
+   #elif JUCE_ANDROID
+    return settingsFolder().getChildFile (name);
    #else
     return xdgFolder ("XDG_CACHE_HOME", ".cache").getChildFile ("LYNX").getChildFile (name);
    #endif
