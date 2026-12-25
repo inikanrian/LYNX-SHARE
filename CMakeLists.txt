@@ -1049,9 +1049,9 @@ if(LYNX_BUILD_APP)
     target_compile_definitions(LYNX PRIVATE
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
-        JUCE_PLUGINHOST_VST3=1
+        JUCE_PLUGINHOST_VST3=$<IF:$<PLATFORM_ID:Android>,0,1>
         # ARA 2 hosting (round 190kx): Celemony's ARA SDK 2.1 headers and library sources in third_party/ara (Apache-2.0)
-        JUCE_PLUGINHOST_ARA=1
+        JUCE_PLUGINHOST_ARA=$<IF:$<PLATFORM_ID:Android>,0,1>
         # MP3 is read by LYNX (src/engine/Mp3Format, minimp3; round 157b), not by JUCE's MP3AudioFormat
         JUCE_USE_MP3AUDIOFORMAT=0
         JUCE_APPLICATION_NAME_STRING="$<TARGET_PROPERTY:LYNX,JUCE_PRODUCT_NAME>"
@@ -1099,6 +1099,8 @@ if(LYNX_BUILD_APP)
         # raises its limit at run time (platform::allowMainThreadStack); on macOS only the linker sets it, and CI's App
         # macOS self-test was killed at its first line. Reserved address space only
         target_link_options(LYNX PRIVATE "LINKER:-stack_size,0x2000000")
+    elseif(ANDROID)
+        target_link_libraries(LYNX PRIVATE ${CMAKE_DL_LIBS})
     else()
         # ALSA (linked) + JACK (loaded at run time; PipeWire serves JACK clients through pipewire-jack)
         target_compile_definitions(LYNX PRIVATE JUCE_ALSA=1 JUCE_JACK=1 JUCE_PLUGINHOST_LV2=1)
