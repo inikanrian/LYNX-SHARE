@@ -13,7 +13,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Install NDK and CMake
-        run: yes | sdkmanager --licenses; sdkmanager "ndk;26.2.11394342" "cmake;3.22.1"
+        run: S=$(find $ANDROID_HOME/cmdline-tools -name sdkmanager | head -1); yes | $S --licenses; $S "ndk;26.2.11394342" "cmake;3.22.1"
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug_Debug --stacktrace
