@@ -22,7 +22,7 @@
             if (! ok && result == "OK")
                 result = "ERROR " + what;
         };
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         log << "skipped on macOS (the selftest has no message pump there)\n";
         return result;
 #else

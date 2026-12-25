@@ -19,7 +19,7 @@
             {
 #if JUCE_LINUX || JUCE_WINDOWS
                 for (int i = 0; i < 256 && juce::detail::dispatchNextMessageOnSystemQueue (true); ++i) {}
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_ANDROID
                 // (rollup 0.1.32 step 6: JUCE declares dispatchNextMessageOnSystemQueue only on Linux / Windows; on macOS
                 // its messages come from a CFRunLoop source, so the run loop is turned for them; the macOS build broke)
                 for (int i = 0; i < 256 && CFRunLoopRunInMode (kCFRunLoopDefaultMode, 0, true) == kCFRunLoopRunHandledSource; ++i) {}

@@ -1141,7 +1141,7 @@
                         }
                         ++delivered;
                     }
-                   #elif JUCE_MAC // (without it the rack never hears of the drag's changes: the self-test runs no message loop)
+                   #elif JUCE_MAC || JUCE_ANDROID // (without it the rack never hears of the drag's changes: the self-test runs no message loop)
                     for (int i = 0; i < 64; ++i)
                     {
                         hold();

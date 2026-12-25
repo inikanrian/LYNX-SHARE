@@ -152,7 +152,7 @@
             oskeysui::performedForCheck = nullptr;
             oskeysui::setHooks (hooksWere);
             oskeys::setKeymapPlatform (was);
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
             const auto raw = [] (const char* chars, unsigned long flags, unsigned short code) { return oskeysui::macRawForCheck (chars, flags, code); };
             constexpr unsigned long fShift = 1ul << 17, fControl = 1ul << 18, fOption = 1ul << 19, fCommand = 1ul << 20, fFunction = 1ul << 23;
             check ("macOS: an NSEvent's Cmd+Q", raw ("q", fCommand, 12) == cmd ('Q'));

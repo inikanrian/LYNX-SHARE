@@ -13,7 +13,7 @@
     //           after 10 minutes, once each); e1 the LYNX SHARE sections of Export, Options, Tools and View.
 
     // (RC-4, 191x) the fonts' platform: macOS's leave Pattern's toolbar at 1366 px without the Search field's room (a1, c3)
-   #if JUCE_MAC
+   #if JUCE_MAC || JUCE_ANDROID
     static constexpr bool mac191u = true;
    #else
     static constexpr bool mac191u = false;
@@ -34,7 +34,7 @@
     // the callAsync queue (engine.dispatchPendingMessages flushes change messages only); not on macOS, which has no pump
     static void pump191u()
     {
-#if ! JUCE_MAC
+#if ! JUCE_MAC && ! JUCE_ANDROID
         for (int i = 0; i < 256 && juce::detail::dispatchNextMessageOnSystemQueue (true); ++i) {}
 #endif
     }
@@ -446,7 +446,7 @@
                 engine.dispatchPendingMessages();
                 pump191u();
             }
-#if ! JUCE_MAC // (the click and the card's answer run through callAsync, which the macOS selftest can't pump)
+#if ! JUCE_MAC && ! JUCE_ANDROID // (the click and the card's answer run through callAsync, which the macOS selftest can't pump)
             check ("c5 Keep my setup: choice=keep, the layout as it was",
                    ui.onboardingStateForCheck().choice == "keep" && layoutstyle::current() == layoutstyle::Style::clipLaunch,
                    juce::String (ui.onboardingStateForCheck().choice));
@@ -646,7 +646,7 @@
         }
 
         // ---- d2: the pop-out button (in a real window: docked frames live in its workspace)
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         log << "     (d2: skipped on macOS)\n";
 #else
  #if JUCE_WINDOWS

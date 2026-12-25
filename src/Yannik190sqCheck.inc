@@ -11,7 +11,7 @@
             if (! ok && result == "OK")
                 result = "ERROR " + what;
         };
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         // (rollup 0.1.33 step 6: as 190sk's checks; the selftest has no message pump on macOS, and
         // juce::detail::dispatchNextMessageOnSystemQueue exists only in JUCE's Linux and Windows message loops)
         log << "skipped on macOS (the selftest has no message pump there)\n";

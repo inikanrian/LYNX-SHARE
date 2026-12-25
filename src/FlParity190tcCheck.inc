@@ -62,7 +62,7 @@
                 engine.dispatchPendingMessages();
 #if JUCE_LINUX || JUCE_WINDOWS
                 for (int i = 0; i < 64 && juce::detail::dispatchNextMessageOnSystemQueue (true); ++i) {}
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_ANDROID
                 // (rollup 0.1.33 step 26) macOS: JUCE's messages come from a CFRunLoop source (as stab190rpCheck's pump). Without
                 // this the Plugin name box's answer stayed queued past the check and ran in a later check's pump, after this
                 // check's Mixer and engine were deleted (macOS CI "Killed: 9" from step 19 on)

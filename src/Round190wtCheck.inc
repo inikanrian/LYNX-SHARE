@@ -184,7 +184,7 @@
     {
        #if JUCE_WINDOWS
         const auto key = lang + "@windows";
-       #elif JUCE_MAC
+       #elif JUCE_MAC || JUCE_ANDROID
         const auto key = lang + "@macos";
        #else
         const auto key = lang;

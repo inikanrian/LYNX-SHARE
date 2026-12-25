@@ -263,7 +263,7 @@
                     {
 #if JUCE_LINUX || JUCE_WINDOWS
                         for (int i = 0; i < 256 && juce::detail::dispatchNextMessageOnSystemQueue (true); ++i) {}
-#elif JUCE_MAC
+#elif JUCE_MAC || JUCE_ANDROID
                         for (int i = 0; i < 256 && CFRunLoopRunInMode (kCFRunLoopDefaultMode, 0, true) == kCFRunLoopRunHandledSource; ++i) {}
 #endif
                         juce::Thread::sleep (5);

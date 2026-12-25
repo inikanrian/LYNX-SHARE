@@ -129,7 +129,7 @@
             }
         }
 
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         // (as 190sk's and 190sq's checks: the selftest has no message pump on macOS, and
         // juce::detail::dispatchNextMessageOnSystemQueue exists only in JUCE's Linux and Windows message loops)
         log << "D2 skipped on macOS (the selftest has no message pump there)\n";
@@ -329,7 +329,7 @@
         const juce::ScopedValueSetter<bool> shown (ui::showingForShots(), true);
         juce::StringArray cuts;
         const auto before = i18n::current();
-#if ! JUCE_MAC
+#if ! JUCE_MAC && ! JUCE_ANDROID
         const auto settle = [] (int ms) {
             const auto end = juce::Time::getMillisecondCounter() + (juce::uint32) ms;
             while (juce::Time::getMillisecondCounter() < end)

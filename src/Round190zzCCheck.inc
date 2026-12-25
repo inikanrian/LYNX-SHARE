@@ -34,7 +34,7 @@
                 result = "ERROR " + what;
         };
         juce::LookAndFeel::setDefaultLookAndFeel (&lookAndFeel);
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         // (as 190sv's: the selftest has no message pump on macOS, and juce::detail::dispatchNextMessageOnSystemQueue exists
         // only in JUCE's Linux and Windows message loops)
         log << "skipped on macOS (the selftest has no message pump there)\n";

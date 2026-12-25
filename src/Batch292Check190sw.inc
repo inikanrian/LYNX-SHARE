@@ -204,7 +204,7 @@
             auto& model = ui.macMenuForCheck();
             macmenu::mode() = macmenu::Mode::systemBar;
             ui.applyMacMenu();
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
             check ("322 macOS: the menus are in the system menu bar", juce::MenuBarModel::getMacMainMenu() == &model && model.isInstalled());
             check ("322 macOS: the window's menu row is hidden", ui.menuRowHiddenForCheck() && ! ui.menuBarForCheck().isVisible());
 #else
@@ -262,7 +262,7 @@
                 return ok && ! MacMenuModel::usableKey (juce::KeyPress (-1, juce::ModifierKeys::commandModifier, 0))
                        && ! MacMenuModel::usableKey (juce::KeyPress (juce::KeyPress::deleteKey)) && MacMenuModel::usableKey (juce::KeyPress ('s', juce::ModifierKeys::commandModifier, 's'))
                        && MacMenuModel::usableKey (juce::KeyPress (juce::KeyPress::spaceKey, 0, ' '))
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
                        && MacMenuModel::usableKey (juce::KeyPress (juce::KeyPress::F5Key)) // (NSF5FunctionKey; Linux's F-key codes are past Unicode)
 #endif
                     ;
@@ -276,7 +276,7 @@
             macmenu::mode() = macmenu::Mode::window;
             ui.applyMacMenu();
             check ("322 'in the window only': no system menu bar", ! model.isInstalled() && ui.menuBarForCheck().isVisible());
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
             check ("322 macOS 'in the window only': the system bar has no LYNX menus", juce::MenuBarModel::getMacMainMenu() != &model);
 #endif
 

@@ -13,7 +13,7 @@
             if (! ok && result == "OK")
                 result = "ERROR " + what;
         };
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         // (round 191f: as 190sk's and 190sq's checks: the selftest has no message pump on macOS, and
         // juce::detail::dispatchNextMessageOnSystemQueue exists only in JUCE's Linux and Windows message loops)
         log << "skipped on macOS (the selftest has no message pump there)\n";
@@ -184,7 +184,7 @@
     bool runRound191daShot (const juce::String& prefix)
     {
         using namespace lynx;
-#if JUCE_MAC
+#if JUCE_MAC || JUCE_ANDROID
         juce::ignoreUnused (prefix); // (round 191f: no message pump on macOS, as round191daCheck above)
         return false;
 #else
