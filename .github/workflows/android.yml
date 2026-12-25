@@ -12,9 +12,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - name: Install NDK and CMake
-        run: sdkmanager "ndk;26.2.11394342" "cmake;3.22.1"
+        run: yes | sdkmanager --licenses; sdkmanager "ndk;26.2.11394342" "cmake;3.22.1"
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug_Debug --stacktrace
