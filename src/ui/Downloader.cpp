@@ -29,6 +29,7 @@ namespace juce { extern std::atomic<juce::uint32> lynxChildProcessStarts; } // (
  #include <fcntl.h>
  #include <signal.h>
  #include <spawn.h>
+#include "PosixSpawnCompat.h"
  #include <sys/stat.h>
  #include <sys/wait.h>
  #include <unistd.h>
