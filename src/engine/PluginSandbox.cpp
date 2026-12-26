@@ -1983,6 +1983,31 @@ int sandboxedPluginProcessId (const juce::AudioPluginInstance& plugin)
 
 #else // other platforms: not yet
 
+// Platform-neutral state check for platforms without process sandboxing.
+bool pluginStateIsNothing (const std::string& base64)
+{
+    const auto dot = base64.find ('.');
+    if (dot == std::string::npos)
+        return true;
+    const auto size = std::strtoll (base64.c_str(), nullptr, 10);
+    const auto head = (int) std::min (size, (long long) 450);
+    juce::MemoryBlock b;
+    if (head <= 0 || ! b.fromBase64Encoding (juce::String (head) + "." + juce::String (base64.substr (dot + 1, (std::size_t) (head * 8 + 5) / 6))))
+        return true;
+    const std::string_view text (static_cast<const char*> (b.getData()), b.getSize());
+    if (const auto vst3 = text.find ("<VST3PluginState"); vst3 != std::string_view::npos)
+    {
+        constexpr std::string_view component = "<IComponent>";
+        const auto at = text.find (component, vst3);
+        if (at == std::string_view::npos)
+            return true;
+        const auto content = text.substr (at + component.size());
+        return content.empty() || content.front() == '<' || content.substr (0, 2) == "0.";
+    }
+    constexpr char noChunk[] = { '\xf7', '\xff', '\xff', '\xff', 8, '\xfe', '\xff', '\xff', '\xff', 0, 0, 0, 0, 0, 0, 0, 0 };
+    return text.substr (0, sizeof (noChunk)) == std::string_view (noChunk, sizeof (noChunk));
+}
+
 std::unique_ptr<juce::AudioPluginInstance> createSandboxedPlugin (const juce::PluginDescription&, double, int, const std::string&, juce::String& error,
                                                                   const juce::String&, SandboxFailure* failure)
 {
