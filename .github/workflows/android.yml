@@ -18,7 +18,7 @@ jobs:
       - name: Host deps for juceaide
         run: sudo apt-get update && sudo apt-get install -y libfreetype-dev libfontconfig1-dev libx11-dev libxext-dev libxrender-dev libxcursor-dev libxinerama-dev libxrandr-dev libxcomposite-dev libasound2-dev libcurl4-openssl-dev
       - name: Swap
-        run: sudo fallocate -l 8G /swapfile; sudo chmod 600 /swapfile; sudo mkswap /swapfile; sudo swapon /swapfile; free -h
+        run: sudo fallocate -l 8G /swapfile2; sudo chmod 600 /swapfile2; sudo mkswap /swapfile2; sudo swapon /swapfile2; free -h || true
       - name: Build APK
         working-directory: android
         run: CMAKE_BUILD_PARALLEL_LEVEL=2 ./gradlew assembleDebug_Debug --max-workers=2 --stacktrace
