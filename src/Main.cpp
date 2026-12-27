@@ -912,7 +912,11 @@ juce::String collectUncleanSessions()
         lynx::sessioncounter::noteUncleanSession (pid, lynx::crashreporter::parseSession (text).kind(), file.getLastModificationTime().toMilliseconds());
         file.deleteFile();
 
-        if (const auto modified = file.getLastModificationTime(); lastStep.isEmpty() || modified > newest)
+        bool realCrash = true;
+       #if JUCE_ANDROID
+        realCrash = text.contains ("crashed: ") || text.contains ("UI not responding");
+       #endif
+        if (const auto modified = file.getLastModificationTime(); realCrash && (lastStep.isEmpty() || modified > newest))
         {
             newest = modified;
             lastStep = steps.isEmpty() ? juce::String ("start-up") : steps[steps.size() - 1].fromFirstOccurrenceOf (" ", false, false);
