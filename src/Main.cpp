@@ -49212,6 +49212,9 @@ private:
                                     && (! lynx::platform::testMode() || juce::SystemStats::getEnvironmentVariable ("LYNX_TEST_MAXIMIZE", {}) == "1");
             // (issue #433, round 190vu: a safe start shows the window as it is made, its saved place set aside)
             maximiseOnReveal = (firstStart || saved.startsWithIgnoreCase ("fs")) && ! lynx::startupguard::active();
+           #if JUCE_ANDROID
+            maximiseOnReveal = true;
+           #endif
             if (saved.isNotEmpty())
                 restoreWindowStateFromString (saved.startsWithIgnoreCase ("fs") ? saved.substring (2).trim() : saved);
         }
