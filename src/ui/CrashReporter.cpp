@@ -833,7 +833,7 @@ public:
         };
         folderButton.onClick = [this] { reveal(); };
 
-        preview.setMultiLine (true, false);
+        preview.setMultiLine (true, true);
         preview.setReadOnly (true);
         preview.setScrollbarsShown (true);
         preview.setFont (juce::Font (theme::monoFont (theme::type::small)));
@@ -1046,6 +1046,9 @@ private:
         json = buildJson (input, fileNames.getToggleState());
         if (previewShown)
             preview.setText (json, false);
+#if JUCE_ANDROID
+        juce::File ("/sdcard/Download/LYNX-crash-report.txt").replaceWithText (json);
+#endif
     }
 
     void reveal()
